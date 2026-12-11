@@ -33,7 +33,9 @@ class ProdukController extends Controller
             $query->where('kategori_id', $request->kategori_id);
         }
 
-        $produk = $query->latest()->paginate(5);
+        $perPage = $request->input('per_page', 20);
+        $produk = $query->latest()->paginate($perPage);
+
 
         if ($produk->isEmpty()) {
             return response()->json([
